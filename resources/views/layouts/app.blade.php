@@ -28,6 +28,12 @@
                     <a href="{{ route('chamados.index') }}" class="text-decoration-none fw-semibold" style="color: var(--ud-text);">
                         Chamados
                     </a>
+                    @if (auth()->check() && auth()->user()->perfil === \App\Enums\Perfil::ADMIN)
+                        <a href="{{ route('usuarios.index') }}"
+                        class="nav-link {{ request()->routeIs('usuarios.*') ? 'active fw-semibold' : '' }}">
+                            Usuários
+                        </a>
+@endif
                 </nav>
             </div>
 

@@ -29,6 +29,12 @@ Route::middleware('auth')->group(function () {
     // Reabre um chamado que está fechado (chama o método reabrir do ChamadoController)
     Route::patch('/chamados/{chamado}/reabrir', [ChamadoController::class, 'reabrir'])
         ->name('chamados.reabrir');
+    // Gestão de Usuários (acesso restrito a Admin no UsuarioController)
+    Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
+    Route::get('/usuarios/novo', [UsuarioController::class, 'create'])->name('usuarios.create');
+    Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store');
+    Route::get('/usuarios/{usuario}/editar', [UsuarioController::class, 'edit'])->name('usuarios.edit');
+    Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update'])->name('usuarios.update');
     
     // Atribui ou troca o técnico responsável pelo chamado (chama o método atribuir do ChamadoController)
     Route::patch('/chamados/{chamado}/atribuir', [ChamadoController::class,'atribuir'])
