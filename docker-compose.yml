@@ -1,0 +1,44 @@
+services:
+  # Container da aplicação PHP 8.3 + Apache (Laravel)
+  app:
+    build: .
+    container_name: uberdesk_php
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    volumes:
+      - .:/var/www/html
+    # Garante que o container do MySQL suba antes do PHP
+    depends_on:
+      - db
+    networks:
+      - uberdesk_net
+
+  # Container do Banco de Dados MySQL 8.0 local na VPS
+  db:
+    image: mysql:8.0
+    container_name: uberdesk_mysql
+    restart: unless-stopped
+    # Variáveis usadas pelo MySQL na primeira inicialização para criar o banco e o usuário
+    environment:
+      MYSQL_DATABASE: uberdesk_php
+      MYSQL_USER: uberdesk
+      MYSQL_PASSWORD: uberdesk_password
+      MYSQL_ROOT_PASSWORD: root_password
+    # Expõe na porta 3307 da VPS (evita conflito caso já exista algum MySQL na 3306)
+    ports:
+      - "3307:3306"
+    # Volume persistente: seus dados não somem quando o container reiniciar
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - uberdesk_net
+
+# Declaração do volume persistente do MySQL
+volumes:
+  mysql_data:
+
+# Rede interna privada para o PHP conversar com o MySQL pelo nome do serviço ("db")
+networks:
+  uberdesk_net:
+    driver: bridge
